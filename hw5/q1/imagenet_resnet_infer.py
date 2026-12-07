@@ -36,7 +36,7 @@ image_paths = os.listdir(imagenet_path)
 for img_path in image_paths:
     # Open and preprocess the image
     img_dir = os.path.join(imagenet_path, img_path)
-    my_img = os.path.join(img_dir, os.listdir(img_dir)[2])
+    my_img = os.path.join(img_dir, os.listdir(img_dir)[0])
     input_image = Image.open(my_img).convert('RGB')
     input_tensor = preprocess(input_image)
     input_batch = input_tensor.unsqueeze(0)  # Create a mini-batch as expected by the model
@@ -56,4 +56,6 @@ for img_path in image_paths:
     predicted_synset = idx2synset[predicted_idx]
     predicted_label = idx2label[predicted_idx]
 
+    print(f"Actual label: {img_path}")
     print(f"Predicted label: {predicted_synset} ({predicted_label})")
+    print()
